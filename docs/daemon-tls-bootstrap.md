@@ -48,7 +48,7 @@ Server construction performs lexical cleanup, opens the configured directory, an
 
 If an alias disappears, resolves to a different object, or cannot be verified, construction fails and closes its acquired handles. Failure while opening a later allowed root also closes earlier roots. Invalid token, limit and registration-policy options are rejected before root acquisition. After successful construction, registration and filesystem operations continue through retained roots; renaming or replacing the original directory pathname does not redirect the daemon to the replacement. Duplicate normalized allowed-root aliases do not acquire duplicate handles.
 
-The daemon requires a [supported Go filesystem platform](api-compatibility.md#go-filesystem-platform-compatibility). Unsupported targets, including `js/wasm`, `plan9` and `wasip1`, return `ErrUnsupportedOperation` before filesystem access. The module language floor is Go `1.25.0`; the workspace toolchain recommendation and current verification pins are Go `1.26.10`.
+The daemon requires a [supported Go filesystem platform](api-compatibility.md#go-filesystem-platform-compatibility). Unsupported targets, including `js/wasm`, `plan9` and `wasip1`, return `ErrUnsupportedOperation` before filesystem access. The module language floor is Go `1.26.0`; the workspace toolchain recommendation and current verification pins are Go `1.26.10`.
 
 ## Connection admission and HTTP protocol
 
