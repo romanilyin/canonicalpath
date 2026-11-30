@@ -12,7 +12,7 @@
 [Security](./SECURITY.md)
 
 <p>
-  <a href="./packages/go"><img src="./docs/assets/readme/cards/go.svg" alt="Go: Go 1.25+, Path+FS" height="62"></a>
+  <a href="./packages/go"><img src="./docs/assets/readme/cards/go.svg" alt="Go: Go 1.26+, Path+FS" height="62"></a>
   <a href="./packages/ts"><img src="./docs/assets/readme/cards/typescript.svg" alt="TypeScript: TS 6 and Node 22, Path+Client" height="62"></a>
   <a href="./packages/javascript-standalone"><img src="./docs/assets/readme/cards/javascript.svg" alt="JavaScript: ESM/browser, Path only" height="62"></a>
   <a href="./packages/unity"><img src="./docs/assets/readme/cards/unity.svg" alt="Unity: Unity 2022.3+, Path+Client" height="62"></a>
@@ -153,8 +153,8 @@ The current full source release is documented in [release 2026.10.24-1](./docs/r
 
 - Planned language targets and allocation-check gates are tracked in `spec/language-targets.json` and summarized in `docs/language-targets.md`.
 - Planned package directories are skeleton/not implemented placeholders unless listed as supported or as an early bridge target.
-- Go packages require Go 1.25+ as of `2026.10.10-3` for the patched Windows ACL dependency. `canonicalfs.Rename` uses the root-bound implementation on Go 1.26+ and remains unsupported on older runtimes. Do not replace it with `filepath.Join(root, rel)` plus `os.Rename`.
-- Security-sensitive builds must use a supported Go toolchain with current security patches. The workspace recommends Go 1.26.10 and CI/release workflows pin it for [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809); the module language floor remains Go 1.25. With standard `GOTOOLCHAIN=auto`, older bundled toolchains select this recommended version. A newer default toolchain must still contain the fix (Go 1.27 requires 1.27.3 or later). If automatic selection is disabled or `GOWORK=off` is used, provision the patched toolchain explicitly.
+- Go packages require Go 1.26+ because `golang.org/x/sys` v0.50.0 raises the module language floor. `canonicalfs.Rename` uses the root-bound implementation on supported platforms. Do not replace it with `filepath.Join(root, rel)` plus `os.Rename`.
+- Security-sensitive builds must use a supported Go toolchain with current security patches. The workspace recommends Go 1.26.11 and CI/release workflows pin it for [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809) and [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859); the module language floor is Go 1.26. With standard `GOTOOLCHAIN=auto`, older bundled toolchains select this recommended version. A newer default toolchain must still contain both fixes (Go 1.27 requires 1.27.4 or later). If automatic selection is disabled or `GOWORK=off` is used, provision the patched toolchain explicitly.
 
 ## Quick verification
 

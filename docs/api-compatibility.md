@@ -151,9 +151,9 @@ Client-local error codes are not daemon wire codes:
 
 ## Go Version Compatibility
 
-- The module and workspace language floor is Go `1.25.0`, as declared in [`packages/go/go.mod`](../packages/go/go.mod) and [`go.work`](../go.work). Go `1.24` is not supported.
-- The workspace toolchain recommendation and current CI pins are Go `1.26.10`. A toolchain upgrade does not implicitly enable a new operating-system target.
-- On supported platforms, `canonicalfs.Root.Rename` returns `ErrUnsupportedOperation` on Go `1.25` and uses `os.Root.Rename` on Go `1.26+` via build tags.
+- The module and workspace language floor is Go `1.26.0`, as declared in [`packages/go/go.mod`](../packages/go/go.mod) and [`go.work`](../go.work). Go `1.25` and earlier are not supported.
+- The workspace toolchain recommendation and current CI pins are Go `1.26.11`. A toolchain upgrade does not implicitly enable a new operating-system target.
+- On supported platforms, `canonicalfs.Root.Rename` uses `os.Root.Rename` with the required Go `1.26+` toolchain.
 
 ## Go Filesystem Platform Compatibility
 
