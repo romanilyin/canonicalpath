@@ -4,7 +4,7 @@
 
 - Updated CodeQL to 4.39.1 and setup-go to 7.1.0, retaining full commit SHA pins.
 - Updated fast-check to 4.11.0, Node types to 26.6.11, Vite to 8.4.0, and Vitest to 5.1.2; reconciled shared peer dependency snapshots.
-- Updated golang.org/x/sys to v0.50.0, raising the Go module and workspace language floor to 1.26.0. The patched CI toolchain remains Go 1.26.10.
+- Updated golang.org/x/sys to v0.50.0, raising the Go module and workspace language floor to 1.26.0. Updated the recommended and CI toolchain to Go 1.26.11 for [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859).
 
 ## 2026.10.24-1
 
