@@ -40,7 +40,7 @@ jobs:
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24.18.0
           package-manager-cache: false
@@ -84,7 +84,7 @@ jobs:
       RELEASE_MANIFEST_SHA256: ${{ needs.verify.outputs.release_manifest_sha256 }}
       NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
     steps:
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
